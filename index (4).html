@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리향균세탁소 계좌입금 도우미</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE: 동네 세탁소처럼 깨끗하고 다정하게. 어르신도 한눈에.
+   IDEA: 세탁물 보관 태그 — 구멍 뚫린 태그 한 장에 입금 계좌가 적혀 있다.
+   PICTURE: 파란 간판 띠 위의 하얀 세탁기(물결·거품), 그 아래 큼직한 입금 태그.
+   COLOUR and TYPE: 맑은 세탁물 파랑 바탕 띠 + 흰 태그 + 카카오 노랑 버튼 하나 / 간판체 Black Han Sans + Noto Sans KR.
+   LAYOUT: 간판 띠 → 손님용 입금 태그(가운데 한 열) → 사장님용 안내판 만들기(폼 + 안내판 미리보기). */
+:root{color-scheme:light dark;--bg:light-dark(#f3f8fc,#0b1a24);--ink:light-dark(#10202b,#e9f2f8);--sub:light-dark(#526573,#9fb4c3);--blue:light-dark(#0a74c0,#0a5a94);--blue-d:light-dark(#075a96,#7cc3f2);--sky:light-dark(#e3f0fa,#132a39);--card:light-dark(#fff,#10232f);--line:light-dark(#cfe0ec,#24404f);--yellow:#fee500}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--blue-d);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sign{background:var(--blue);color:#fff;padding-bottom:clamp(56px,7vw,96px);position:relative;overflow:hidden}
+.sign::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--bg);clip-path:path('M0 20 Q 60 0 120 20 T 240 20 T 360 20 T 480 20 T 600 20 T 720 20 T 840 20 T 960 20 T 1080 20 T 1200 20 T 1320 20 T 1440 20 T 1560 20 T 1680 20 T 1800 20 T 1920 20 T 2040 20 T 2160 20 T 2280 20 T 2400 20 T 2520 20 T 2640 20 V 40 H 0 Z')}
+.hd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:24px}
+.shop{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(40px,7vw,76px);letter-spacing:.01em;line-height:1.05}
+.sub{display:inline-block;margin-top:14px;background:#fff;color:var(--blue);font-weight:900;font-size:clamp(18px,2.4vw,24px);padding:4px 16px;border-radius:999px}
+.sign p.lede{margin:18px 0 0;font-size:17px;max-width:30em;color:#e6f3fc}
+.art{width:100%;max-width:380px;justify-self:end;height:auto;display:block}
+.bub{animation:rise 6s ease-in infinite;transform-box:fill-box}
+.bub:nth-of-type(2n){animation-duration:7.5s;animation-delay:-2s}.bub:nth-of-type(3n){animation-duration:9s;animation-delay:-4s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-90px);opacity:0}}
+@media(max-width:640px){.hd{grid-template-columns:minmax(0,1fr)}.art{max-width:240px;justify-self:center;order:-1;margin-bottom:-8px}}
+</style>
+<header class="sign band"><div class="wrap hd">
+  <div>
+    <h1 class="shop" id="shopTitle">우리향균세탁소</h1>
+    <span class="sub">계좌입금 도우미</span>
+    <p class="lede">아래 노란 버튼을 누르면 계좌번호가 복사되고 카카오뱅크가 열립니다. 이체 화면에서 붙여 넣기만 하세요.</p>
+  </div>
+  <svg class="art" viewBox="0 0 320 270" role="img" aria-label="거품이 이는 세탁기">
+    <ellipse cx="160" cy="256" rx="118" ry="9" fill="#04406b" opacity=".45"/>
+    <rect x="62" y="34" width="196" height="218" rx="20" fill="#fff"/>
+    <path d="M62 54a20 20 0 0 1 20-20h156a20 20 0 0 1 20 20v26H62z" fill="#d6e9f6"/>
+    <rect x="62" y="80" width="196" height="3" fill="#bcd7ea"/>
+    <circle cx="92" cy="57" r="10" fill="#0a74c0"/><circle cx="92" cy="57" r="4" fill="#fff"/>
+    <rect x="182" y="49" width="56" height="16" rx="5" fill="#0d2a3c"/><rect x="188" y="54" width="20" height="6" rx="2" fill="#7fe0ff"/>
+    <rect x="232" y="232" width="16" height="10" rx="3" fill="#d6e9f6"/>
+    <circle cx="160" cy="160" r="66" fill="#c9dfee"/>
+    <circle cx="160" cy="160" r="54" fill="#0a74c0"/>
+    <clipPath id="door"><circle cx="160" cy="160" r="54"/></clipPath>
+    <g clip-path="url(#door)">
+      <path d="M100 166 q15 -12 30 0 t30 0 t30 0 t30 0 V230 H100z" fill="#5fc0f5"/>
+      <path d="M100 182 q15 -10 30 0 t30 0 t30 0 t30 0 V230 H100z" fill="#9adcff" opacity=".8"/>
+      <circle cx="140" cy="150" r="7" fill="#fff" opacity=".85"/><circle cx="178" cy="140" r="5" fill="#fff" opacity=".8"/><circle cx="160" cy="128" r="3.5" fill="#fff" opacity=".8"/>
+    </g>
+    <path d="M124 122a50 50 0 0 1 40 -16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/>
+    <circle class="bub" cx="40" cy="200" r="9" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <circle class="bub" cx="286" cy="186" r="12" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <circle class="bub" cx="276" cy="120" r="6" fill="#fff" opacity=".7"/>
+    <circle class="bub" cx="26" cy="132" r="5" fill="#fff" opacity=".7"/>
+    <circle class="bub" cx="300" cy="236" r="7" fill="none" stroke="#fff" stroke-width="2"/>
+  </svg>
+</div></header>
+
+<style>
+.paywrap{padding-top:0;margin-top:clamp(-48px,-5vw,-28px);position:relative}
+.tag{max-width:520px;margin:0 auto;background:var(--card);border-radius:22px 22px 16px 16px;padding:40px clamp(18px,4vw,30px) 26px;box-shadow:0 1px 0 var(--line),0 18px 40px rgba(4,50,85,.16);position:relative;display:grid;gap:14px}
+.tag .hole{position:absolute;top:14px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 3px rgba(0,0,0,.18)}
+.tk{margin:0;text-align:center;color:var(--blue-d);font-weight:700;font-size:15px}
+.acct{background:var(--sky);border-radius:14px;padding:16px 18px;text-align:center;display:grid;gap:2px}
+.acct .bk{font-weight:700;font-size:17px}
+.acct strong{font-size:clamp(24px,6vw,30px);font-weight:900;letter-spacing:.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.25}
+.acct .who{color:var(--sub);font-size:15px}
+.amt{margin:0;text-align:center;font-size:30px;font-weight:900;white-space:nowrap}
+.memo{margin:0;text-align:center;color:var(--sub)}
+.perf{border-top:2px dashed var(--line);margin:4px calc(-1 * clamp(18px,4vw,30px))}
+.pbtn{min-height:52px;border-radius:14px;border:0;font-weight:700;font-size:16px;cursor:pointer;width:100%;padding:0 16px;color:var(--ink)}
+.pbtn.kb{background:var(--yellow);color:#191600;min-height:64px;font-size:19px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.pbtn.kb:active{transform:translateY(1px)}
+.kbmark{width:30px;height:30px;border-radius:8px;background:#191600;color:var(--yellow);display:grid;place-items:center;font:900 17px "Noto Sans KR",sans-serif}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:14px;color:var(--sub)}
+.steps li{background:var(--sky);border-radius:10px;padding:8px 4px;line-height:1.35}.steps b{display:block;color:var(--ink);font-size:15px}
+.apps{display:grid;gap:8px}
+.apps .pbtn{background:transparent;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:500;min-height:48px}
+.apps .pbtn small{color:var(--sub);font-size:13px}
+.hint{margin:0;font-size:13px;color:var(--sub);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<main class="band paywrap"><div id="pay"></div></main>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.owner{background:var(--sky);border-top:1px solid var(--line)}
+.owner h2{font-size:clamp(26px,3.4vw,36px)}.owner .intro{color:var(--sub);margin:8px 0 24px;max-width:60ch}
+.ow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.opt{color:var(--sub);font-weight:400;font-size:13px}
+input,select{height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0;display:grid;gap:10px;background:var(--card)}
+legend{font-weight:700;font-size:15px;padding:0 4px}
+.mode{display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer}
+.mode input{width:20px;height:20px;margin-top:3px;flex:none}.mode b{font-weight:700}.mode small{display:block;color:var(--sub);font-size:13px}
+.warn{font-size:13px;color:#d0342c;margin:0}
+.board{position:sticky;top:16px;text-align:center}
+.board img{width:min(100%,420px);aspect-ratio:1200/1700;background:#fff;border-radius:12px;display:block;margin:0 auto 14px;box-shadow:0 2px 0 var(--line),0 16px 36px rgba(4,50,85,.18)}
+.board code{display:block;font-size:12px;color:var(--sub);overflow-wrap:anywhere;margin-bottom:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;font-weight:700;font-size:15px}
+.btn.dark{background:var(--blue);border-color:var(--blue);color:#fff}
+.small{font-size:13px;color:var(--sub);margin:10px 0 0}
+@media(max-width:820px){.ow{grid-template-columns:minmax(0,1fr)}.board{position:static;order:-1}}
+</style>
+<section class="band owner owner-only"><div class="wrap">
+  <h2>사장님용 · 카운터 안내판 만들기</h2>
+  <p class="intro">계좌를 확인하고 QR 방식을 고르면 안내판 미리보기가 바로 바뀝니다. 이미지를 저장해 카운터나 계산대 옆에 붙여 두세요.</p>
+  <div class="ow">
+    <form id="f" autocomplete="off">
+      <label>상호<input id="shop" value="우리향균세탁소"></label>
+      <div class="row2">
+        <label>은행<select id="bank"></select></label>
+        <label>예금주<input id="holder" value="민한훈"></label>
+      </div>
+      <label>계좌번호<input id="acct" inputmode="numeric" value="243-910241-85407"></label>
+      <div class="row2">
+        <label>금액(원) <span class="opt">비우면 손님이 입력</span><input id="amt" inputmode="numeric" placeholder="예) 12000"></label>
+        <label>안내 문구 <span class="opt">선택</span><input id="memo" placeholder="예) 입금자명은 성함으로"></label>
+      </div>
+      <fieldset>
+        <legend>QR을 찍으면</legend>
+        <label class="mode"><input type="radio" name="mode" value="text"><span><b>계좌번호가 글자로 뜸</b><small>지금 바로 사용 가능. 어떤 폰이든 복사 → 카카오뱅크·은행 앱에 붙여넣기.</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="link"><span><b>이 입금 도우미 화면이 열림</b> (배포 후 추천)<small>노란 카카오뱅크 버튼·계좌 복사·토스 버튼이 있는 위 화면. 이 페이지를 배포한 주소가 필요합니다.</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="toss"><span><b>토스 송금 화면이 바로 열림</b><small>토스 사용 손님 전용. 은행·계좌가 채워진 채로 열립니다.</small></span></label>
+      </fieldset>
+      <label id="baseWrap">배포 주소<input id="base" type="url" placeholder="https://laundry.example.com/"></label>
+      <p class="warn" id="baseWarn" hidden></p>
+    </form>
+    <div class="board" aria-live="polite">
+      <img id="qrimg" alt="카운터 부착용 입금 안내판">
+      <code id="qrtext"></code>
+      <div class="btns">
+        <a class="btn dark" id="dl" download="입금안내판.png">안내판 PNG 저장</a>
+        <button class="btn" type="button" id="copyLink">QR 내용 복사</button>
+      </div>
+      <p class="small">휴대폰에서는 안내판 이미지를 길게 눌러 저장하세요.</p>
+    </div>
+  </div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const BANKS=['하나은행','카카오뱅크','토스뱅크','KB국민은행','신한은행','우리은행','NH농협은행','IBK기업은행','케이뱅크','SC제일은행','우체국','새마을금고','신협','수협은행','부산은행','iM뱅크','경남은행','광주은행','전북은행','제주은행','KDB산업은행','한국씨티은행','지역농축협'];
+const TOSS={'KB국민은행':'국민은행','NH농협은행':'농협은행','IBK기업은행':'기업은행','한국씨티은행':'씨티은행','KDB산업은행':'산업은행'};
+const EXAMPLE='https://laundry.example.com/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits=s=>String(s||'').replace(/\D/g,'');
+const won=m=>Number(m).toLocaleString('ko-KR')+'원';
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);return true}catch(e){}
+  try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}
+}
+const copyText=d=>`${d.b} ${d.a}`;
+const tossUrl=d=>'supertoss://send?amount='+(digits(d.m)||0)+'&bank='+encodeURIComponent(TOSS[d.b]||d.b)+'&accountNo='+digits(d.a)+'&origin=qr';
+const APPS=[
+  {k:'kbank',name:'카카오뱅크',url:()=>'kakaobank://'},
+  {k:'toss',name:'토스',note:'계좌 자동 입력',url:tossUrl},
+  {k:'kpay',name:'카카오페이',note:'복사 후 열기',url:()=>'kakaotalk://kakaopay/home'}
+];
+
+function payHTML(d){
+  return `<article class="tag">
+    <span class="hole" aria-hidden="true"></span>
+    <p class="tk">입금하실 계좌</p>
+    <div class="acct"><span class="bk">${esc(d.b)}</span><strong>${esc(d.a)}</strong>${d.n?`<span class="who">예금주 ${esc(d.n)}</span>`:''}</div>
+    ${digits(d.m)?`<p class="amt">${esc(won(digits(d.m)))}</p>`:''}
+    ${d.t?`<p class="memo">${esc(d.t)}</p>`:''}
+    <div class="perf" aria-hidden="true"></div>
+    <button class="pbtn kb" type="button" data-act="kbank"><span class="kbmark" aria-hidden="true">b</span>카카오뱅크로 입금하기</button>
+    <ol class="steps"><li><b>① 누르기</b>계좌 자동 복사</li><li><b>② 이체</b>카카오뱅크에서</li><li><b>③ 붙여넣기</b>받는 계좌 칸에</li></ol>
+    <div class="apps">
+      <button class="pbtn" type="button" data-act="copy">계좌번호만 복사 <small>다른 은행 앱용</small></button>
+      ${APPS.filter(a=>a.k!=='kbank').map(a=>`<button class="pbtn" type="button" data-act="${a.k}">${a.name} <small>${a.note}</small></button>`).join('')}
+    </div>
+    <p class="hint">복사한 계좌 안내가 뜨면 그대로 누르셔도 됩니다.</p>
+  </article>`;
+}
+function bindPay(box,getD){
+  box.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-act]');if(!b)return;
+    const d=getD(),act=b.dataset.act;
+    const ok=await copy(copyText(d));
+    if(act==='copy'){toast(ok?'복사했어요: '+copyText(d):'복사가 안 되면 계좌번호를 길게 눌러 복사해 주세요');return}
+    const app=APPS.find(a=>a.k===act);if(!app)return;
+    if(ok&&act!=='toss')toast(act==='kbank'?'계좌번호 복사 완료 — 이체 → 붙여넣기':'계좌번호를 복사했어요. 앱에서 붙여 넣으세요');
+    await new Promise(r=>setTimeout(r,act==='toss'?0:500));
+    try{location.href=app.url(d)}catch(err){}
+    setTimeout(()=>{if(!document.hidden)toast(app.name+' 앱이 열리지 않았다면, 복사된 계좌번호를 은행 앱에 직접 붙여 넣어 주세요')},1800);
+  });
+}
+
+/* 배포 주소(맨 앞 화면)에 바로 보일 기본 계좌 */
+const DEF={s:'우리향균세탁소',b:'하나은행',a:'243-910241-85407',n:'민한훈'};
+const sp=new URLSearchParams(location.search);
+const isSandbox=location.origin==='null'||/claude|anthropic|usercontent/.test(location.hostname)||!/^https?:$/.test(location.protocol);
+if(sp.get('a')||(!isSandbox&&!sp.has('make'))){
+  /* 손님 화면: QR로 들어온 경우. 사장님용 화면은 주소 끝에 ?make */
+  const d=sp.get('a')?{b:sp.get('b')||'',a:sp.get('a'),n:sp.get('n')||'',m:sp.get('m')||'',t:sp.get('t')||'',s:sp.get('s')||''}:{...DEF,m:'',t:''};
+  document.querySelectorAll('.owner-only').forEach(el=>el.hidden=true);
+  if(d.s){$('shopTitle').textContent=d.s;document.title=d.s+' 계좌입금 도우미'}
+  $('pay').innerHTML=payHTML(d);bindPay($('pay'),()=>d);
+}else{
+  $('bank').innerHTML=BANKS.map(b=>`<option>${esc(b)}</option>`).join('');
+  const KEY='wl-acct1';
+  const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+  const saved=store.get();
+  if(saved)['shop','bank','acct','holder','amt','memo','base'].forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]});
+  if(!$('base').value)$('base').value=isSandbox?EXAMPLE:location.origin+location.pathname;
+  const m0=(saved&&saved.mode)||(isSandbox?'text':'link');
+  (document.querySelector(`input[name=mode][value="${m0}"]`)||document.querySelector('input[name=mode]')).checked=true;
+
+  const data=()=>({s:$('shop').value.trim(),b:$('bank').value,a:$('acct').value.replace(/[^\d-]/g,''),n:$('holder').value.trim(),m:digits($('amt').value),t:$('memo').value.trim()});
+  const mode=()=>document.querySelector('input[name=mode]:checked').value;
+  function qrText(d,md){
+    if(md==='toss')return tossUrl(d);
+    if(md==='text')return `${d.b} ${d.a}${d.n?' '+d.n:''}`;
+    const base=$('base').value.trim()||EXAMPLE,q=new URLSearchParams();
+    if(d.s===DEF.s&&d.b===DEF.b&&d.a===DEF.a&&d.n===DEF.n&&!d.m&&!d.t)return base;
+    q.set('b',d.b);q.set('a',d.a);if(d.n)q.set('n',d.n);if(d.m)q.set('m',d.m);if(d.t)q.set('t',d.t);if(d.s)q.set('s',d.s);
+    return base+(base.includes('?')?'&':'?')+q.toString();
+  }
+  const HOW={text:'찍으면 계좌번호가 떠요 → 복사 → 은행 앱에 붙여넣기',link:'찍으면 입금 도우미가 열려요 → 노란 카카오뱅크 버튼',toss:'토스 앱으로 찍으면 송금 화면이 바로 열려요'};
+  function fit(g,text,max,size,weight,fam){let s=size;do{g.font=`${weight} ${s}px ${fam}`;s-=2}while(g.measureText(text).width>max&&s>18)}
+  function drawSign(text,d,md){
+    if(typeof qrcode!=='function'){$('qrtext').textContent='QR 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.';return}
+    qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+    const qr=qrcode(0,'M');qr.addData(text,'Byte');qr.make();
+    const W=1200,H=1700,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+    const SIGN='"Black Han Sans","Noto Sans KR",sans-serif',SANS='"Noto Sans KR",sans-serif';
+    g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
+    g.fillStyle='#0a74c0';g.fillRect(0,0,W,400);
+    g.beginPath();g.moveTo(0,400);for(let x=0;x<=W;x+=120){g.quadraticCurveTo(x+30,430,x+60,400);g.quadraticCurveTo(x+90,370,x+120,400)}g.lineTo(W,0);g.lineTo(0,0);g.closePath();g.fill();
+    g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=5;[[90,110,26],[1110,90,34],[1060,300,18],[150,320,14]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.stroke()});
+    g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#fff';
+    fit(g,d.s||'계좌입금 안내',W-260,120,400,SIGN);g.fillText(d.s||'계좌입금 안내',W/2,215);
+    g.fillStyle='#fff';const pw=420,ph=72;g.beginPath();g.roundRect((W-pw)/2,262,pw,ph,36);g.fill();
+    g.fillStyle='#0a74c0';g.font=`900 46px ${SANS}`;g.fillText('계좌입금 도우미',W/2,314);
+    g.fillStyle='#10202b';g.font=`700 48px ${SANS}`;g.fillText('휴대폰 카메라로 QR을 찍어 주세요',W/2,530);
+    const n=qr.getModuleCount(),cell=Math.floor(700/n),qs=n*cell,qx=(W-qs)/2,qy=590;
+    g.fillStyle='#e3f0fa';g.beginPath();g.roundRect(qx-40,qy-40,qs+80,qs+80,36);g.fill();
+    g.fillStyle='#fff';g.fillRect(qx-16,qy-16,qs+32,qs+32);
+    g.fillStyle='#10202b';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))g.fillRect(qx+k*cell,qy+r*cell,cell,cell);
+    let y=qy+qs+130;
+    g.fillStyle='#10202b';fit(g,`${d.b} ${d.a}`,W-140,76,900,SANS);g.fillText(`${d.b} ${d.a}`,W/2,y);
+    y+=64;g.fillStyle='#526573';g.font=`500 46px ${SANS}`;g.fillText([d.n&&'예금주 '+d.n,d.m&&won(d.m)].filter(Boolean).join('  ·  ')||' ',W/2,y);
+    g.fillStyle='#fee500';g.beginPath();g.roundRect(80,H-150,W-160,96,48);g.fill();
+    g.fillStyle='#191600';fit(g,HOW[md],W-240,40,700,SANS);g.fillText(HOW[md],W/2,H-88);
+    const url=c.toDataURL('image/png');$('qrimg').src=url;$('dl').href=url;
+  }
+  function update(){
+    const d=data(),md=mode();
+    $('baseWrap').hidden=md!=='link';
+    const base=$('base').value.trim(),w=$('baseWarn');
+    w.hidden=!(md==='link'&&(!base||base===EXAMPLE));
+    w.textContent='지금은 예시 주소입니다. 이 페이지를 배포한 실제 주소로 바꾼 뒤에 인쇄하세요.';
+    $('shopTitle').textContent=d.s||'계좌입금 안내';
+    const text=qrText(d,md);$('qrtext').textContent=text;
+    if(digits(d.a).length>=8)drawSign(text,d,md);
+    $('pay').innerHTML=payHTML(d);
+    store.set({shop:$('shop').value,bank:$('bank').value,acct:$('acct').value,holder:$('holder').value,amt:$('amt').value,memo:$('memo').value,base:$('base').value,mode:md});
+  }
+  if(!saved)$('bank').value='하나은행';
+  $('f').addEventListener('input',update);$('f').addEventListener('change',update);
+  $('f').addEventListener('submit',e=>e.preventDefault());
+  $('copyLink').addEventListener('click',async()=>{toast(await copy($('qrtext').textContent)?'QR 내용을 복사했어요':'복사하지 못했어요')});
+  bindPay($('pay'),data);
+  update();
+  if(document.fonts){Promise.all([document.fonts.load('400 80px "Black Han Sans"'),document.fonts.load('900 40px "Noto Sans KR"'),document.fonts.load('700 40px "Noto Sans KR"')]).then(update,update)}
+}
+}
+</script>
+</body>
+</html>
